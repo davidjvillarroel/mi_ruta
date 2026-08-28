@@ -161,7 +161,22 @@ class _MovimientosPageState extends State<MovimientosPage> {
     final transactionType = transaction['transaction_type'] ?? '';
     final isTopUp = transactionType.contains('top_up') ||
         transactionType.contains('recharge');
+    final isIncome = transactionType.contains('trip_payment_received') ||
+        transactionType.contains('income');
     final date = _parseTransactionDate(timestamp);
+
+    if (isIncome) {
+      return TransactionCard(
+        icon: Icons.attach_money,
+        title: title,
+        subtitle: 'Pago de viaje recibido',
+        amount: '+ Bs. ${amount.toStringAsFixed(2)}',
+        date: date,
+        iconBackgroundColor: const Color(0xFFE8F5E9),
+        iconColor: Colors.green.shade700,
+        amountColor: Colors.green.shade700,
+      );
+    }
 
     return TransactionCard(
       icon: isTopUp ? Icons.add_circle : Icons.remove_circle,
