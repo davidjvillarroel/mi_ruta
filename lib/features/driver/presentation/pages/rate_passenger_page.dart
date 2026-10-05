@@ -199,21 +199,21 @@ class _TagsStep extends StatelessWidget {
           '¿Algo que quieras comentar? (opcional)',
           style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6)),
         ),
-        const SizedBox(height: 20),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: options.map((tag) {
-            final isSelected = selected.contains(tag);
-            return FilterChip(
-              label: Text(tag),
-              selected: isSelected,
-              onSelected: (_) => onToggle(tag),
-              selectedColor: _amarillo.withValues(alpha: 0.3),
-              checkmarkColor: Colors.black,
-            );
-          }).toList(),
-        ),
+        const SizedBox(height: 10),
+        // Columna en vez de Wrap — las opciones quedaban una al lado de
+        // otra y se veían recortadas/apretadas en pantallas angostas.
+        ...options.map((tag) {
+          final isSelected = selected.contains(tag);
+          return CheckboxListTile(
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            title: Text(tag),
+            value: isSelected,
+            onChanged: (_) => onToggle(tag),
+            activeColor: _amarillo,
+            checkColor: Colors.black,
+          );
+        }),
         const Spacer(),
         SizedBox(
           width: double.infinity,
